@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Agar Solana Arena</title>
+   <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+   <header>
+      <h1>Agar Solana Arena</h1>
+      <p>Prototype de jeu Agar.io avec inscription, wallets Solana simulés et partie à 1&nbsp;€.</p>
+   </header>
+
+   <main>
+      <section id="auth-section" class="panel">
+         <h2>Connexion</h2>
+         <form id="login-form">
+            <label>
+               Email ou pseudo
+               <input name="identifier" required>
+            </label>
+            <label>
+               Mot de passe
+               <input type="password" name="password" required>
+            </label>
+            <button type="submit">Se connecter</button>
+         </form>
+
+         <h3>Créer un compte</h3>
+         <form id="register-form">
+            <label>
+               Pseudo
+               <input name="username" required>
+            </label>
+            <label>
+               Email
+               <input type="email" name="email" required>
+            </label>
+            <label>
+               Mot de passe
+               <input type="password" name="password" required minlength="6">
+            </label>
+            <button type="submit">Créer mon compte</button>
+         </form>
+         <p id="auth-feedback" class="feedback"></p>
+      </section>
+
+      <section id="dashboard" class="panel hidden">
+         <div class="user-info">
+            <p>Connecté en tant que <strong id="user-name"></strong></p>
+            <button id="leave-game" class="danger">Quitter la partie</button>
+         </div>
+
+         <div class="wallets">
+            <h2>Mes wallets Solana (démo)</h2>
+            <button id="create-wallet">Créer un wallet custodial</button>
+            <form id="connect-wallet">
+               <label>
+                  Adresse externe
+                  <input name="address" placeholder="Votre adresse Solana">
+               </label>
+               <button type="submit">Associer l'adresse</button>
+            </form>
+            <ul id="wallet-list"></ul>
+         </div>
+
+         <div class="entry">
+            <h2>Lancer une partie</h2>
+            <form id="join-form">
+               <label>
+                  Wallet utilisé pour l'inscription (1 €)
+                  <select name="walletId" id="join-wallet" required></select>
+               </label>
+               <label>
+                  Recharger le wallet sélectionné (en € – démo)
+                  <input type="number" id="topup-amount" min="1" value="5">
+               </label>
+               <button type="button" id="topup-button">Ajouter des fonds</button>
+               <button type="submit">Rejoindre la partie</button>
+            </form>
+            <p id="join-feedback" class="feedback"></p>
+         </div>
+      </section>
+
+      <section id="game-section" class="panel hidden">
+         <canvas id="game-canvas" width="960" height="540"></canvas>
+         <aside id="leaderboard">
+            <h3>Leaderboard</h3>
+            <ol id="leaderboard-list"></ol>
+         </aside>
+      </section>
+   </main>
+
+   <footer>
+      <p>Intégration Solana factice fournie pour tests hors chaîne. Remplacez <code>src/agar/solana.js</code> par votre logique.</p>
+   </footer>
+
+   <script src="/client.js" type="module"></script>
+</body>
+</html>

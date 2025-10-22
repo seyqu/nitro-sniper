@@ -7,7 +7,8 @@
       "node": "14.x"
    },
    "scripts": {
-      "release": "semantic-release"
+      "release": "semantic-release",
+      "start:agar": "node src/agar/server.js"
    },
    "dependencies": {
       "@discordjs/uws": "^10.149.0",

@@ -42,6 +42,26 @@
 - Limit invite joins (e.g. 10 invites / 6 hours)
 - Minimum and maximum delay before sniping invite
 
+## Agar Solana Arena (prototype)
+
+Ce dépôt inclut désormais une implémentation de démonstration d'un clone d'Agar.io avec inscription, gestion de wallets Solana simulés et partie payante à 1&nbsp;€. Le code se trouve dans `src/agar` pour le serveur Node.js/Express et dans `public/agar` pour l'interface web.
+
+### Démarrage rapide
+
+```bash
+npm install
+npm run start:agar
+```
+
+Ensuite ouvrez <http://localhost:3000> pour accéder au client web. Cette maquette comprend :
+
+- création/connexion de compte avec sessions en mémoire ;
+- wallets custodial ou externes simulés, recharges de test et prélèvement d'1&nbsp;€ (mock) à chaque entrée en partie ;
+- moteur de jeu en temps réel côté serveur avec pellets, croissance et combat entre joueurs ;
+- restitution des gains au vainqueur via le service Solana factice (`src/agar/solana.js`), que vous pouvez remplacer par votre intégration on-chain.
+
+> ⚠️ Tous les montants Solana sont simulés (aucune transaction réelle). Remplacez les fonctions du module `solana.js` par vos appels au wallet/provider pour relier le jeu au réseau Solana.
+
 ## Installation
 
 https://github.com/slow/nitro-sniper/wiki/Installation
